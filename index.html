@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist (Android &amp; iOS)</title>
+<meta name="description" content="Muhammad Shakib (0xSHAK1B) — mobile reverse engineer: TikTok request signing, SSL pinning &amp; PairIP bypass, private APIs and app development for Android &amp; iOS.">
+<meta name="author" content="Muhammad Shakib">
+<link rel="canonical" href="https://0xshak1b.github.io/">
+<meta name="robots" content="index,follow">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muhammad Shakib">
+<meta property="og:title" content="Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist">
+<meta property="og:description" content="TikTok request signing, SSL pinning &amp; PairIP bypass, private APIs and app development for Android &amp; iOS.">
+<meta property="og:url" content="https://0xshak1b.github.io/">
+<meta property="og:image" content="https://0xshak1b.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist">
+<meta name="twitter:description" content="TikTok request signing, SSL pinning &amp; PairIP bypass, private APIs and app development for Android &amp; iOS.">
+<meta name="twitter:image" content="https://0xshak1b.github.io/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Shakib",
+  "alternateName": "0xSHAK1B",
+  "jobTitle": "Mobile Reverse Engineer & App-Security Specialist",
+  "url": "https://0xshak1b.github.io/",
+  "email": "mailto:muhammadxshakib@gmail.com",
+  "sameAs": ["https://github.com/0xSHAK1B", "https://t.me/MUH4MM4DSH4KIB"],
+  "knowsAbout": ["Mobile reverse engineering","SSL pinning bypass","PairIP bypass","TikTok request signing","X-Argus","X-Gorgon","Private API development","Android","iOS","Frida","React Native"],
+  "address": {"@type": "PostalAddress", "addressCountry": "Canada"}
+}
+</script>
+
+<style>
+  :root{
+    --bg:#0b0e13; --bg2:#0d1117; --surf:#11161f; --surf2:#0e131b;
+    --line:#212b38; --line2:#2b3340;
+    --text:#e8eef6; --muted:#9aa7b8; --faint:#6b7889;
+    --teal:#25f4ee; --blue:#58a6ff; --amber:#f0a04b; --green:#3fb950; --tg:#26a5e4;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;
+    --maxw:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{padding:64px 0}
+  .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+  h2.sec{font:800 30px/1.15 var(--sans);letter-spacing:-.02em;margin:10px 0 28px}
+
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+  .brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#06121b;font:800 14px/1 var(--sans)}
+  .brand small{color:var(--faint);font:500 12px/1 var(--mono)}
+  .navlinks{display:flex;align-items:center;gap:24px}
+  .navlinks a{color:var(--muted);font-weight:500;font-size:14px;transition:.15s}
+  .navlinks a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:9px;padding:9px 16px;transition:.15s;border:1px solid transparent;white-space:nowrap}
+  .btn.tg{background:var(--tg);color:#fff}
+  .btn.tg:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.ghost{border-color:var(--line2);color:var(--text);background:var(--surf)}
+  .btn.ghost:hover{border-color:#3a475a}
+  @media(max-width:860px){.brand small{display:none}}
+  @media(max-width:720px){
+    .navlinks a:not(.btn){display:none}
+    nav.top .wrap{padding-left:16px;padding-right:16px}
+    .brand{white-space:nowrap;min-width:0}
+    .navlinks{gap:10px}
+  }
+  @media(max-width:560px){.brand .bname{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:72px 0 40px;overflow-x:clip}
+  .hero::before{content:"";position:absolute;top:-80px;right:-10%;width:620px;height:620px;background:radial-gradient(closest-side,rgba(47,129,247,.14),transparent);pointer-events:none}
+  .avail{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:1px solid #1d3b2a;background:#0c1712;border-radius:999px;padding:7px 12px}
+  .avail .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.5)}70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+  .hero h1{font:800 clamp(38px,6vw,64px)/1.03 var(--sans);letter-spacing:-.03em;margin:18px 0 6px;background:linear-gradient(180deg,#fff,#a9c7f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{font:600 clamp(18px,2.4vw,24px)/1.3 var(--sans);color:var(--blue)}
+  .hero .role span{color:var(--muted);font-weight:400}
+  .hero .pitch{margin:16px 0 26px;color:var(--muted);font-size:clamp(15px,1.7vw,18px);max-width:60ch}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+  .btn.lg{padding:13px 22px;font-size:15px;border-radius:11px}
+
+  /* flagship cards */
+  .flags{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  @media(max-width:820px){.flags{grid-template-columns:1fr}}
+  .fcard{position:relative;background:linear-gradient(180deg,#161d28,#0e131b);border:1px solid var(--line2);border-radius:14px;padding:22px 20px;overflow:hidden;transition:.18s}
+  .fcard:hover{transform:translateY(-3px);border-color:#3a475a}
+  .fcard .bar{position:absolute;top:0;left:18px;right:18px;height:3px;border-radius:2px}
+  .fcard .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px}
+  .fcard h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  .fcard p{color:var(--muted);font-size:13.5px}
+  .fcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font:600 11.5px/1 var(--mono);color:var(--muted);background:#0c121b;border:1px solid var(--line2);border-radius:6px;padding:5px 8px}
+  .t-teal{color:var(--teal);border-color:#1b4b49;background:#071615}
+  .c-teal .bar{background:var(--teal)} .c-teal .ic{background:rgba(37,244,238,.14);color:var(--teal)}
+  .c-blue .bar{background:var(--blue)} .c-blue .ic{background:rgba(88,166,255,.14);color:var(--blue)}
+  .c-amber .bar{background:var(--amber)} .c-amber .ic{background:rgba(240,160,75,.14);color:var(--amber)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:14px;background:var(--surf2);overflow:hidden}
+  .stat{padding:22px 16px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font:800 26px/1 var(--sans);letter-spacing:-.02em}
+  .stat small{display:block;margin-top:7px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .stat .star{color:var(--amber)}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+
+  /* services grid */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+  .svc{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px 18px;border-left:3px solid var(--blue);transition:.18s}
+  .svc:hover{transform:translateY(-2px);border-color:var(--line2);border-left-color:var(--blue)}
+  .svc h3{font-size:16px;margin-bottom:7px}
+  .svc p{color:var(--muted);font-size:13.5px}
+  .svc:nth-child(3n+1){border-left-color:var(--teal)}
+  .svc:nth-child(3n+2){border-left-color:var(--blue)}
+  .svc:nth-child(3n){border-left-color:var(--amber)}
+
+  /* recent list */
+  .recent{display:grid;gap:12px}
+  .ritem{display:flex;gap:14px;align-items:flex-start;background:var(--surf2);border:1px solid var(--line);border-radius:11px;padding:16px 18px}
+  .ritem .k{color:var(--blue);font-size:20px;line-height:1.2}
+  .ritem b{font-weight:700}
+  .ritem span{color:var(--muted);font-size:14px}
+
+  /* chip rows */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:600 13px/1 var(--mono);color:#c6d0dd;background:var(--surf);border:1px solid var(--line2);border-radius:999px;padding:9px 13px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:720px){.two{grid-template-columns:1fr;gap:34px}}
+
+  /* contact */
+  .contact{background:linear-gradient(180deg,#121a26,#0c1119);border:1px solid var(--line2);border-radius:18px;padding:44px 28px;text-align:center}
+  .contact h2{font:800 30px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:10px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+
+  .ico{width:22px;height:22px;display:inline-block;vertical-align:middle}
+
+  /* email popup menu */
+  .emenu{position:fixed;z-index:200;min-width:236px;background:var(--surf);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.55);padding:7px;display:none}
+  .emenu.open{display:block;animation:epop .14s ease}
+  @keyframes epop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  .emenu .addr{font:600 12px/1.4 var(--mono);color:var(--muted);padding:7px 10px 9px;border-bottom:1px solid var(--line);margin-bottom:5px;word-break:break-all}
+  .emenu button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--text);font:500 14px var(--sans);padding:10px;border-radius:8px;cursor:pointer;transition:.12s}
+  .emenu button:hover{background:rgba(255,255,255,.05)}
+  .emenu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
+  .emenu button.done,.emenu button.done svg{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot">MS</span> <span class="bname">Muhammad Shakib</span> <small>· @0xSHAK1B</small></a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a class="btn ghost js-email" style="padding-left:11px;padding-right:11px" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener" aria-label="Email me" title="Email me">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+      </a>
+      <a class="btn tg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
+        Message me
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="avail"><span class="pulse"></span> Available for work</span>
+      <h1>Muhammad Shakib</h1>
+      <div class="role">Mobile Reverse Engineer &amp; App-Security Specialist <span>· Android &amp; iOS</span></div>
+      <p class="pitch">I break into hardened mobile apps and turn what's inside into clean, working software — decrypted traffic, private-API clients, request signers, and the apps built around them.</p>
+      <div class="cta">
+        <a class="btn tg lg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
+          Start on Telegram
+        </a>
+        <a class="btn ghost lg" href="https://github.com/0xSHAK1B" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7 0-.7 0-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+          github.com/0xSHAK1B
+        </a>
+      </div>
+
+      <div class="flags">
+        <article class="fcard c-teal">
+          <span class="bar"></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><path d="M13 12h8M18 12v4M21 12v4"/></svg></span>
+          <h3>TikTok Request Signing</h3>
+          <p>Offline signature generation for TikTok's anti-bot headers, mobile and web.</p>
+          <div class="tags">
+            <span class="tag t-teal">X-Argus</span><span class="tag t-teal">X-Gorgon</span><span class="tag t-teal">X-Khronos</span><span class="tag t-teal">X-Ladon</span><span class="tag t-teal">X-Bogus</span><span class="tag t-teal">X-Dynosaur</span><span class="tag t-teal">X-Gnarly</span>
+          </div>
+        </article>
+
+        <article class="fcard c-blue">
+          <span class="bar"></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg></span>
+          <h3>SSL Unpinning &amp; Private APIs</h3>
+          <p>Bypass certificate pinning, decrypt hardened HTTPS, and build clients for apps with no public API.</p>
+          <div class="tags"><span class="tag">iOS + Android</span><span class="tag">traffic capture</span><span class="tag">token &amp; session replication</span></div>
+        </article>
+
+        <article class="fcard c-amber">
+          <span class="bar"></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <h3>PairIP &amp; Protection Bypass</h3>
+          <p>Get modified / instrumented builds running past modern app shields.</p>
+          <div class="tags"><span class="tag">PairIP</span><span class="tag">root / jailbreak</span><span class="tag">anti-tamper</span><span class="tag">anti-Frida</span><span class="tag">emulator</span></div>
+        </article>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>160+</b><small>Followers</small></div>
+        <div class="stat"><b>140<span class="star">★</span></b><small>Top repo</small></div>
+        <div class="stat"><b>20+</b><small>OSS tools</small></div>
+        <div class="stat"><b>15+</b><small>Apps instrumented</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">What I do</div>
+      <h2 class="sec">Services</h2>
+      <div class="grid3">
+        <div class="svc"><h3>SSL pinning bypass</h3><p>Defeat SSL/TLS certificate pinning and decrypt a hardened app's HTTPS — full endpoint map, iOS &amp; Android.</p></div>
+        <div class="svc"><h3>App-protection bypass</h3><p>PairIP, root/jailbreak detection, emulator detection, anti-Frida and anti-tamper — handled so builds run.</p></div>
+        <div class="svc"><h3>Private API &amp; request signing</h3><p>Clients for apps with no public API — session, token and request-signature handling done right.</p></div>
+        <div class="svc"><h3>Signing API <span style="color:var(--muted);font-weight:500">(hosted)</span></h3><p>A live signing endpoint your systems call — TikTok &amp; Meta families (X-Argus, X-Gorgon, X-Bogus &amp; more). I keep the signatures valid as the apps change; you never touch the crypto.</p></div>
+        <div class="svc"><h3>API automation</h3><p>TikTok &amp; Meta apps — comment, like, post, message and scrape at scale, rate-limit aware.</p></div>
+        <div class="svc"><h3>Managed data feeds</h3><p>Data from apps with no public API, delivered as a feed, API or dashboard. You get clean, ready-to-use data — I own and maintain the pipeline.</p></div>
+        <div class="svc"><h3>Mobile &amp; web development</h3><p>React Native apps, web apps and backend APIs built around the recovered data.</p></div>
+        <div class="svc"><h3>Security assessment</h3><p>Behavioral analysis, traffic inspection, data-flow documentation and pre-launch review.</p></div>
+        <div class="svc"><h3>App hardening &amp; defense</h3><p>The flip side of the bypass work: how PairIP, SSL pinning, root/Frida and anti-tamper actually fail — and how to harden your app so they hold. Audit, fixes and a retest.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Recently shipped</div>
+          <h2 class="sec">Recent work</h2>
+          <div class="recent">
+            <div class="ritem"><span class="k">▹</span><span><b>Anime streaming platform</b> — web + iOS + Android apps, built on a reverse-engineered private API.</span></div>
+            <div class="ritem"><span class="k">▹</span><span><b>TikTok signing suite</b> — full mobile + web signature generation (X-Argus, X-Gorgon, X-Bogus &amp; more).</span></div>
+            <div class="ritem"><span class="k">▹</span><span><b>TikTok &amp; Meta API clients</b> — engagement and data automation at scale.</span></div>
+            <div class="ritem"><span class="k">▹</span><span><b>PairIP &amp; protection bypass</b> — modern app shields defeated on re-signed builds.</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">Apps analyzed</div>
+          <h2 class="sec">Targets instrumented</h2>
+          <div class="chips">
+            <span class="chip">Facebook</span><span class="chip">Instagram</span><span class="chip">Threads</span><span class="chip">Messenger</span><span class="chip">WhatsApp</span><span class="chip">TikTok</span><span class="chip">Snapchat</span><span class="chip">X (Twitter)</span><span class="chip">AliExpress</span><span class="chip">eBay</span>
+          </div>
+          <p style="color:var(--muted);font-size:14px;margin-top:16px">15+ apps across social, fintech and e-commerce — a full endpoint map and working client for each.</p>
+          <a class="btn ghost" style="margin-top:18px" href="https://github.com/0xSHAK1B?tab=repositories" rel="noopener">Browse open-source toolkit →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="eyebrow">Tooling</div>
+      <h2 class="sec">Stack</h2>
+      <div class="chips">
+        <span class="chip">Frida</span><span class="chip">mitmproxy</span><span class="chip">Burp Suite</span><span class="chip">Reqable</span><span class="chip">Objection</span><span class="chip">jadx</span><span class="chip">Ghidra</span><span class="chip">Unidbg</span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">React Native</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Got a hard mobile problem?</h2>
+        <p>Describe the app and the outcome you want. I'll tell you if it's possible — usually within a few hours — with a timeline and a price.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn tg lg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
+            Message me on Telegram
+          </a>
+          <a class="btn ghost lg js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+            Email me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Muhammad Shakib · Mobile Reverse Engineer</span>
+    <span><a href="https://github.com/0xSHAK1B" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Telegram</a> &nbsp;·&nbsp; <a class="js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">Email</a></span>
+  </div>
+</footer>
+<div id="emenu" class="emenu" role="menu" aria-label="Email options">
+  <div class="addr">muhammadxshakib@gmail.com</div>
+  <button type="button" id="emCopy" role="menuitem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+    <span id="emCopyLabel">Copy address</span>
+  </button>
+  <button type="button" id="emOpen" role="menuitem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    <span>Open in Gmail</span>
+  </button>
+</div>
+<script>
+(function(){
+  var EMAIL="muhammadxshakib@gmail.com",
+      GMAIL="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadxshakib@gmail.com";
+  var menu=document.getElementById("emenu"),copyBtn=document.getElementById("emCopy"),
+      copyLabel=document.getElementById("emCopyLabel"),openBtn=document.getElementById("emOpen"),
+      isOpen=false,active=null,resetT;
+  function place(t){
+    menu.style.visibility="hidden";menu.classList.add("open");
+    var r=t.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight,
+        left=r.right-mw,top=r.bottom+8;
+    if(left<8)left=8;
+    if(left+mw>innerWidth-8)left=innerWidth-8-mw;
+    if(top+mh>innerHeight-8)top=r.top-mh-8;
+    menu.style.left=left+"px";menu.style.top=top+"px";menu.style.visibility="";
+  }
+  function show(t){place(t);isOpen=true;active=t;t.setAttribute("aria-expanded","true");}
+  function hide(){menu.classList.remove("open");isOpen=false;
+    if(active){active.setAttribute("aria-expanded","false");active=null;}
+    copyBtn.classList.remove("done");copyLabel.textContent="Copy address";clearTimeout(resetT);}
+  [].forEach.call(document.querySelectorAll("a.js-email"),function(a){
+    a.setAttribute("aria-haspopup","menu");a.setAttribute("aria-expanded","false");
+    a.addEventListener("click",function(e){
+      e.preventDefault();e.stopPropagation();
+      if(isOpen&&active===a){hide();}else{if(isOpen)hide();show(a);}
+    });
+  });
+  function flagCopied(){copyBtn.classList.add("done");copyLabel.textContent="Copied!";
+    clearTimeout(resetT);resetT=setTimeout(hide,950);}
+  copyBtn.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(EMAIL).then(flagCopied,legacyCopy);
+    }else legacyCopy();
+    function legacyCopy(){
+      var ta=document.createElement("textarea");ta.value=EMAIL;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+      ta.focus();ta.select();try{document.execCommand("copy");}catch(_){}
+      document.body.removeChild(ta);flagCopied();
+    }
+  });
+  openBtn.addEventListener("click",function(e){e.stopPropagation();hide();var w=window.open(GMAIL,"_blank","noopener");if(!w)location.href=GMAIL;});
+  document.addEventListener("click",function(e){if(isOpen&&!menu.contains(e.target))hide();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+  addEventListener("resize",function(){if(isOpen)hide();});
+  addEventListener("scroll",function(){if(isOpen)hide();},true);
+})();
+</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
