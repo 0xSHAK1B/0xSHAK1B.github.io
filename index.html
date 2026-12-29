@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,7 +13,6 @@
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muhammad Shakib">
 <meta property="og:title" content="Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist">
@@ -27,10 +26,6 @@
 <meta name="twitter:title" content="Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist">
 <meta name="twitter:description" content="TikTok request signing, SSL pinning &amp; PairIP bypass, private APIs and app development for Android &amp; iOS.">
 <meta name="twitter:image" content="https://0xshak1b.github.io/og.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -46,296 +41,573 @@
   "address": {"@type": "PostalAddress", "addressCountry": "Canada"}
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E6%AD%A6%E5%A3%AB%E9%81%93%E4%BE%8D%E5%8B%9D%E5%88%A9%E8%8A%B8%E6%88%A6%E6%AD%B4%E5%85%B7%E4%BE%9D%E9%A0%BC%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap">
+
+<script>
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
+</script>
 <style>
-  :root{
-    --bg:#0b0e13; --bg2:#0d1117; --surf:#11161f; --surf2:#0e131b;
-    --line:#212b38; --line2:#2b3340;
-    --text:#e8eef6; --muted:#9aa7b8; --faint:#6b7889;
-    --teal:#25f4ee; --blue:#58a6ff; --amber:#f0a04b; --green:#3fb950; --tg:#26a5e4;
-    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-    --mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;
-    --maxw:1060px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  section{padding:64px 0}
-  .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
-  h2.sec{font:800 30px/1.15 var(--sans);letter-spacing:-.02em;margin:10px 0 28px}
 
-  /* nav */
-  nav.top{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
-  .brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#06121b;font:800 14px/1 var(--sans)}
-  .brand small{color:var(--faint);font:500 12px/1 var(--mono)}
-  .navlinks{display:flex;align-items:center;gap:24px}
-  .navlinks a{color:var(--muted);font-weight:500;font-size:14px;transition:.15s}
-  .navlinks a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:9px;padding:9px 16px;transition:.15s;border:1px solid transparent;white-space:nowrap}
-  .btn.tg{background:var(--tg);color:#fff}
-  .btn.tg:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .btn.ghost{border-color:var(--line2);color:var(--text);background:var(--surf)}
-  .btn.ghost:hover{border-color:#3a475a}
-  @media(max-width:860px){.brand small{display:none}}
-  @media(max-width:720px){
-    .navlinks a:not(.btn){display:none}
-    nav.top .wrap{padding-left:16px;padding-right:16px}
-    .brand{white-space:nowrap;min-width:0}
-    .navlinks{gap:10px}
-  }
-  @media(max-width:560px){.brand .bname{display:none}}
+:root{
+  color-scheme:dark;
+  --bg:#0b0a0a;
+  --panel:#151312;
+  --ink:#f3ede4;
+  --soft:#cfc7bb;
+  --dim:#9a9187;
+  --line:rgba(243,237,228,.16);
+  --accent:#d81e36;
+  --accent-rgb:216,30,54;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
+  --kanji:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --gut:clamp(20px,5vw,48px);
+  --ease:cubic-bezier(.2,.7,.2,1);
 
-  /* hero */
-  .hero{position:relative;padding:72px 0 40px;overflow-x:clip}
-  .hero::before{content:"";position:absolute;top:-80px;right:-10%;width:620px;height:620px;background:radial-gradient(closest-side,rgba(47,129,247,.14),transparent);pointer-events:none}
-  .avail{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:1px solid #1d3b2a;background:#0c1712;border-radius:999px;padding:7px 12px}
-  .avail .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.5)}70%{box-shadow:0 0 0 7px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
-  .hero h1{font:800 clamp(38px,6vw,64px)/1.03 var(--sans);letter-spacing:-.03em;margin:18px 0 6px;background:linear-gradient(180deg,#fff,#a9c7f0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .role{font:600 clamp(18px,2.4vw,24px)/1.3 var(--sans);color:var(--blue)}
-  .hero .role span{color:var(--muted);font-weight:400}
-  .hero .pitch{margin:16px 0 26px;color:var(--muted);font-size:clamp(15px,1.7vw,18px);max-width:60ch}
-  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-  .btn.lg{padding:13px 22px;font-size:15px;border-radius:11px}
+  --disc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cfilter id='r' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='12' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 3.7' result='s'/%3E%3CfeComposite in='d' in2='s' operator='out'/%3E%3C/filter%3E%3Ccircle cx='200' cy='200' r='182' filter='url(%23r)'/%3E%3C/svg%3E");
+  --seal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='r' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='14' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='10' y='10' width='180' height='180' rx='16' filter='url(%23r)'/%3E%3C/svg%3E");
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-60%25' width='110%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .45' numOctaves='2' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeColorMatrix in='n' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 4.2' result='s'/%3E%3CfeComposite in='d' in2='s' operator='out'/%3E%3C/filter%3E%3Cpath d='M5 17C60 7 215 7 296 12L291 19C205 24 75 25 9 23Z' filter='url(%23b)'/%3E%3C/svg%3E");
+  --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cfilter id='e' x='0' y='-60%25' width='100%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .08' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='26' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .7' numOctaves='2' seed='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 4.4' result='s'/%3E%3CfeComposite in='d' in2='s' operator='out'/%3E%3C/filter%3E%3Crect x='-60' y='17' width='1320' height='60' filter='url(%23e)'/%3E%3C/svg%3E");
+  --scratch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='none' stroke='%23f3ede4' stroke-linecap='round'%3E%3Cpath opacity='.06' stroke-width='.7' d='M175 87l75 119M47 430l115 134M308 39l105 131M54 232l96 111M56 292l97 111M299 73l52 81M308 41l102 156M35 123l28 42M78 158l94 112M70 302l65 98'/%3E%3Cpath opacity='.04' stroke-width='1.3' d='M359 102l82 120M337 106l135 167M374 42l75 112'/%3E%3C/svg%3E");
+}
 
-  /* flagship cards */
-  .flags{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-  @media(max-width:820px){.flags{grid-template-columns:1fr}}
-  .fcard{position:relative;background:linear-gradient(180deg,#161d28,#0e131b);border:1px solid var(--line2);border-radius:14px;padding:22px 20px;overflow:hidden;transition:.18s}
-  .fcard:hover{transform:translateY(-3px);border-color:#3a475a}
-  .fcard .bar{position:absolute;top:0;left:18px;right:18px;height:3px;border-radius:2px}
-  .fcard .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px}
-  .fcard h3{font-size:17px;font-weight:700;margin-bottom:8px}
-  .fcard p{color:var(--muted);font-size:13.5px}
-  .fcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .tag{font:600 11.5px/1 var(--mono);color:var(--muted);background:#0c121b;border:1px solid var(--line2);border-radius:6px;padding:5px 8px}
-  .t-teal{color:var(--teal);border-color:#1b4b49;background:#071615}
-  .c-teal .bar{background:var(--teal)} .c-teal .ic{background:rgba(37,244,238,.14);color:var(--teal)}
-  .c-blue .bar{background:var(--blue)} .c-blue .ic{background:rgba(88,166,255,.14);color:var(--blue)}
-  .c-amber .bar{background:var(--amber)} .c-amber .ic{background:rgba(240,160,75,.14);color:var(--amber)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;color:var(--soft);font:400 16px/1.65 var(--body);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:14px;background:var(--surf2);overflow:hidden}
-  .stat{padding:22px 16px;text-align:center;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:0}
-  .stat b{display:block;font:800 26px/1 var(--sans);letter-spacing:-.02em}
-  .stat small{display:block;margin-top:7px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-  .stat .star{color:var(--amber)}
-  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .7 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+p{text-wrap:pretty}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gut),1200px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;font-synthesis:none;color:var(--ink);text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(46px,9.2vw,110px);line-height:.94;letter-spacing:.008em}
+h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
+[lang=ja]{font-family:var(--kanji);font-weight:400;font-style:normal}
 
-  /* services grid */
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
-  .svc{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px 18px;border-left:3px solid var(--blue);transition:.18s}
-  .svc:hover{transform:translateY(-2px);border-color:var(--line2);border-left-color:var(--blue)}
-  .svc h3{font-size:16px;margin-bottom:7px}
-  .svc p{color:var(--muted);font-size:13.5px}
-  .svc:nth-child(3n+1){border-left-color:var(--teal)}
-  .svc:nth-child(3n+2){border-left-color:var(--blue)}
-  .svc:nth-child(3n){border-left-color:var(--amber)}
+.plate{--c:18px;position:relative;isolation:isolate;background:var(--panel) var(--scratch) 0 0/520px 520px;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+.plate::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--line);transition:background-color .3s;
+  clip-path:polygon(evenodd,0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%,0 0,1px 1px,1px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--c) + .41px),calc(100% - var(--c) - .41px) 1px,1px 1px)}
+.plate:hover::before{background:var(--accent)}
 
-  /* recent list */
-  .recent{display:grid;gap:12px}
-  .ritem{display:flex;gap:14px;align-items:flex-start;background:var(--surf2);border:1px solid var(--line);border-radius:11px;padding:16px 18px}
-  .ritem .k{color:var(--blue);font-size:20px;line-height:1.2}
-  .ritem b{font-weight:700}
-  .ritem span{color:var(--muted);font-size:14px}
+.plate:nth-child(2n){background-position:-150px -270px}
+.plate:nth-child(3n){background-position:-310px -90px}
+.plate:nth-child(4n+1){background-position:-60px -400px}
 
-  /* chip rows */
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font:600 13px/1 var(--mono);color:#c6d0dd;background:var(--surf);border:1px solid var(--line2);border-radius:999px;padding:9px 13px}
+.btn{--c:12px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:700 16.5px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:background-color .25s,color .25s,filter .25s}
+.btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
 
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  @media(max-width:720px){.two{grid-template-columns:1fr;gap:34px}}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:26%;background:rgba(255,255,255,.34);transform:skewX(-24deg);pointer-events:none}
+.btn:hover::after{left:125%;transition:left .55s var(--ease)}
+.btn-primary{color:#fff;background:var(--accent)}
+.btn-primary:hover{filter:brightness(1.13)}
+.btn-light{color:var(--bg);background:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-ghost{color:var(--ink)}
+.btn-ghost::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:currentColor;opacity:.55;transition:opacity .25s;
+  clip-path:polygon(evenodd,0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 0,1px 1px,1px calc(100% - var(--c) - .41px),calc(var(--c) + .41px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(var(--c) + .41px),calc(100% - var(--c) - .41px) 1px,1px 1px)}
+.btn-ghost:hover{background:rgba(243,237,228,.1)}
+.btn-ghost:hover::before{opacity:1}
+.btn-sm{--c:10px;min-height:44px;padding:0 15px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* contact */
-  .contact{background:linear-gradient(180deg,#121a26,#0c1119);border:1px solid var(--line2);border-radius:18px;padding:44px 28px;text-align:center}
-  .contact h2{font:800 30px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:10px}
-  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border:1px solid rgba(243,237,228,.22);color:var(--soft);font:600 13.5px/1 var(--label);letter-spacing:.1em;text-transform:uppercase}
 
-  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:13px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-  footer a{color:var(--muted)}
-  footer a:hover{color:var(--text)}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:12px;color:var(--dim);font:600 14.5px/1 var(--label);letter-spacing:.22em;text-transform:uppercase}
+.kicker [lang=ja]{color:var(--accent);font-size:28px;line-height:1;letter-spacing:.08em}
 
-  .ico{width:22px;height:22px;display:inline-block;vertical-align:middle}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,10,10,.95);border-bottom:1px solid var(--line)}
+@supports((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .top{background:rgba(11,10,10,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.bar{position:relative;display:flex;align-items:center;gap:8px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;margin-right:auto;color:var(--ink);font:700 15px/1.05 var(--label);letter-spacing:.09em;text-transform:uppercase}
 
-  /* email popup menu */
-  .emenu{position:fixed;z-index:200;min-width:236px;background:var(--surf);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 38px rgba(0,0,0,.55);padding:7px;display:none}
-  .emenu.open{display:block;animation:epop .14s ease}
-  @keyframes epop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
-  .emenu .addr{font:600 12px/1.4 var(--mono);color:var(--muted);padding:7px 10px 9px;border-bottom:1px solid var(--line);margin-bottom:5px;word-break:break-all}
-  .emenu button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--text);font:500 14px var(--sans);padding:10px;border-radius:8px;cursor:pointer;transition:.12s}
-  .emenu button:hover{background:rgba(255,255,255,.05)}
-  .emenu button svg{width:17px;height:17px;flex:none;color:var(--muted)}
-  .emenu button.done,.emenu button.done svg{color:var(--teal)}
+.seal{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:38px;height:38px;color:#fff;font:400 17px/1 var(--display);letter-spacing:.03em}
+.seal::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);-webkit-mask:var(--seal) center/100% 100% no-repeat;mask:var(--seal) center/100% 100% no-repeat}
+
+.nav-toggle{position:absolute;right:0;top:50%;z-index:3;width:44px;height:44px;margin:-22px 0 0;opacity:0;cursor:pointer}
+.burger{position:relative;flex:none;width:44px;height:44px;border:1px solid var(--line)}
+.burger i{position:absolute;left:12px;right:12px;top:17px;height:2px;background:var(--ink);transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i+i{top:25px}
+.nav-toggle:checked~.burger i{top:21px;transform:rotate(45deg)}
+.nav-toggle:checked~.burger i+i{transform:rotate(-45deg)}
+.nav-toggle:focus-visible~.burger{outline:2px solid var(--ink);outline-offset:3px}
+.links{position:absolute;left:0;right:0;top:calc(100% + 9px);display:grid;gap:2px;padding:8px;border:1px solid var(--line);background:#141211;box-shadow:0 30px 60px -20px rgba(0,0,0,.95);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.links a{position:relative;display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--ink);font:700 20px/1 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.links a:hover{background:rgba(243,237,228,.07)}
+.nav-toggle:checked~.links{opacity:1;visibility:visible;transform:none}
+@media(min-width:400px){.bar{gap:10px}.brand{font-size:16.5px}.btn-sm{padding:0 18px}}
+@media(min-width:900px){
+  .nav-toggle,.burger{display:none}
+  .links{position:static;display:flex;gap:4px;margin-right:auto;padding:0;border:0;background:none;box-shadow:none;opacity:1;visibility:visible;transform:none}
+  .links a{min-height:44px;padding:0 14px;color:var(--soft);font-size:15.5px}
+  .links a:hover{background:none;color:var(--ink)}
+  .links a::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+  .links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip visible;padding:clamp(34px,6vw,70px) 0 clamp(48px,7vw,88px)}
+
+.hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;pointer-events:none;
+  background:radial-gradient(58% 52% at 80% 32%,rgba(var(--accent-rgb),.17),transparent 72%),var(--scratch) 0 0/520px 520px}
+.hero .wrap{position:relative;container-type:inline-size}
+
+.sun{position:absolute;z-index:-2;right:-9vw;right:-10cqi;top:calc(36px + clamp(20px,3vw,30px) - 13vw);top:calc(36px + clamp(20px,3vw,30px) - 14.5cqi);width:42.5vw;width:47.3cqi;aspect-ratio:1;
+  background:var(--accent);-webkit-mask:var(--disc) center/100% 100% no-repeat;mask:var(--disc) center/100% 100% no-repeat;animation:sunrise 1.5s var(--ease) both}
+@keyframes sunrise{from{transform:translateY(44px);opacity:0}to{transform:none;opacity:1}}
+
+.tate{display:none}
+
+.embers{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.embers i{position:absolute;border-radius:50%;background:var(--accent);box-shadow:0 0 6px 1px rgba(var(--accent-rgb),.75);opacity:0;animation:ember 11s linear infinite;will-change:transform,opacity}
+@keyframes ember{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}70%{opacity:.55}100%{transform:translate3d(var(--dx,20px),-46vh,0);opacity:0}}
+.embers i:nth-child(1){left:85%;top:47%;width:2px;height:2px;--dx:-11px;animation-duration:10.0s;animation-delay:-2.0s}
+.embers i:nth-child(2){left:17%;top:83%;width:4px;height:4px;--dx:-35px;animation-duration:12.7s;animation-delay:-0.4s}
+.embers i:nth-child(3){left:15%;top:53%;width:2px;height:2px;--dx:18px;animation-duration:12.8s;animation-delay:-7.9s}
+.embers i:nth-child(4){left:95%;top:81%;width:4px;height:4px;--dx:7px;animation-duration:9.8s;animation-delay:-8.2s}
+.embers i:nth-child(5){left:4%;top:88%;width:2px;height:2px;--dx:43px;animation-duration:11.4s;animation-delay:-3.9s}
+.embers i:nth-child(6){left:31%;top:88%;width:3px;height:3px;--dx:-33px;animation-duration:8.7s;animation-delay:-1.4s}
+.embers i:nth-child(7){left:48%;top:78%;width:3px;height:3px;--dx:-41px;animation-duration:13.8s;animation-delay:-7.5s}
+.embers i:nth-child(8){left:52%;top:45%;width:4px;height:4px;--dx:-9px;animation-duration:14.6s;animation-delay:-8.7s}
+.embers i:nth-child(9){left:50%;top:76%;width:2px;height:2px;--dx:44px;animation-duration:8.6s;animation-delay:-9.3s}
+.embers i:nth-child(10){left:41%;top:45%;width:2px;height:2px;--dx:-34px;animation-duration:11.0s;animation-delay:-6.3s}
+.embers i:nth-child(11){left:50%;top:50%;width:3px;height:3px;--dx:-1px;animation-duration:9.7s;animation-delay:-3.7s}
+.embers i:nth-child(12){left:91%;top:81%;width:2px;height:2px;--dx:31px;animation-duration:13.1s;animation-delay:-7.5s}
+.embers i:nth-child(13){left:35%;top:50%;width:3px;height:3px;--dx:2px;animation-duration:10.2s;animation-delay:-13.0s}
+.embers i:nth-child(14){left:92%;top:75%;width:2px;height:2px;--dx:41px;animation-duration:10.6s;animation-delay:-10.8s}
+
+.pill{display:inline-flex;align-items:center;gap:11px;min-height:36px;padding:0 14px 0 13px;border:1px solid rgba(243,237,228,.24);color:var(--ink);font:600 14.5px/1 var(--label);letter-spacing:.16em;text-transform:uppercase;animation:rise .8s .1s var(--ease) both}
+.dot{position:relative;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.dot::after{content:"";position:absolute;inset:-5px;border:1px solid var(--accent);animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.55);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.name{position:relative;margin-top:clamp(20px,3vw,30px);font-size:clamp(52px,18.2vw,190px);font-size:20.2cqi;line-height:.9;letter-spacing:.01em;overflow-wrap:break-word}
+
+.name span{display:block;animation:slash .95s var(--ease) both}
+.name span+span{animation-delay:.16s}
+@keyframes slash{from{clip-path:polygon(-25% -20%,-25% -20%,-45% 120%,-45% 120%)}to{clip-path:polygon(-25% -20%,135% -20%,115% 120%,-45% 120%)}}
+
+.name::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);opacity:0;transform-origin:0 50%;transform:rotate(-5deg) scaleX(0);pointer-events:none;animation:cutline .85s .05s cubic-bezier(.7,0,.2,1) both}
+@keyframes cutline{0%{transform:rotate(-5deg) scaleX(0);opacity:1}55%{transform:rotate(-5deg) scaleX(1);opacity:1}100%{transform:rotate(-5deg) scaleX(1);opacity:0}}
+
+.katana{width:100%;height:auto;margin-top:clamp(10px,1.8vw,20px);overflow:visible;animation:unsheathe 1.2s .5s var(--ease) both}
+@keyframes unsheathe{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -2% -30% 0)}}
+.k-blade{fill:#d9d2c7}
+.k-edge{fill:#f8f4ec}
+.k-ridge{fill:none;stroke:#0b0a0a;stroke-width:.8;opacity:.32}
+.k-wrap{fill:var(--accent)}
+.k-dia{fill:var(--ink)}
+.k-metal{fill:#9a9187}
+.k-guard{fill:#e6dfd4}
+.k-glint{fill:#fff;opacity:.9;transform:skewX(-28deg);animation:glint 7s 2.2s ease-in-out infinite}
+@keyframes glint{0%,80%{transform:translateX(0) skewX(-28deg)}100%{transform:translateX(1260px) skewX(-28deg)}}
+
+.role{margin-top:clamp(16px,2.4vw,26px);max-width:30ch;color:var(--ink);font:600 clamp(20px,2.5vw,30px)/1.2 var(--label);letter-spacing:.015em;animation:rise .8s .75s var(--ease) both}
+.role span{color:var(--dim);white-space:nowrap}
+.pitch{display:grid;gap:26px;margin-top:clamp(12px,1.8vw,18px);animation:rise .8s .85s var(--ease) both}
+.tagline{max-width:47ch;font-size:clamp(16px,1.5vw,19px);line-height:1.6}
+.hero .cta .btn{flex:1 1 auto}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(36px,6vw,60px);animation:rise .8s .95s var(--ease) both}
+.stat{padding:20px 20px 18px}
+.stat b{display:block;color:var(--ink);font:400 clamp(40px,6vw,68px)/1 var(--display);letter-spacing:.01em}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat span{display:block;margin-top:10px;color:var(--dim);font:600 14px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase}
+@media(min-width:600px){.hero .cta .btn{flex:none}}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:820px){.stats{gap:16px}.stat{padding:24px 24px 22px}}
+@media(min-width:900px){
+  body{font-size:17px}
+
+  .name{font-size:min(15.4cqi,190px)}
+  .sun{right:0;width:min(38cqi,456px);top:calc(50px + clamp(20px,3vw,30px) + .9*min(15.4cqi,190px) - min(19cqi,228px))}
+  .tate{display:block;position:absolute;z-index:-1;right:calc(.6*min(19cqi,228px) - .58em);top:calc(50px + clamp(20px,3vw,30px) + .9*min(15.4cqi,190px) - 1.6em);writing-mode:vertical-rl;color:var(--bg);font-size:min(6.2cqi,74px);line-height:1.16;letter-spacing:.06em;animation:rise 1s .9s var(--ease) both}
+  .role{max-width:none}
+  .pitch{grid-template-columns:1fr auto;align-items:end;gap:40px}
+}
+
+.section{position:relative;isolation:isolate;padding:clamp(64px,9vw,118px) 0}
+.head{display:grid;gap:18px;margin-bottom:clamp(30px,5vw,56px)}
+
+.stroke{display:block;width:min(240px,56%);height:18px;margin-top:12px;background:var(--accent);-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
+.lede{max-width:40ch;color:var(--dim)}
+@media(min-width:900px){.head{grid-template-columns:1fr minmax(0,340px);align-items:end;gap:48px}}
+
+.features{display:grid;gap:16px}
+.feature{--c:24px;display:flex;flex-direction:column;min-height:290px;padding:26px}
+
+.num{position:absolute;right:30px;top:12px;color:var(--accent);font-size:62px;line-height:1.2;pointer-events:none}
+
+.crest{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:58px;height:58px}
+.crest::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--accent);-webkit-mask:var(--disc) center/100% 100% no-repeat;mask:var(--disc) center/100% 100% no-repeat}
+.crest svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feature h3{margin-top:auto;padding-top:48px;font-size:clamp(27px,2.6vw,33px)}
+.feature p{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
+.feature::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-12%;width:2px;background:var(--ink);opacity:0;transform:rotate(16deg);pointer-events:none}
+.feature:hover::after{animation:cut .6s var(--ease)}
+@keyframes cut{0%{left:-12%;opacity:0}15%,85%{opacity:.9}100%{left:112%;opacity:0}}
+@media(min-width:640px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.feature:first-child{grid-column:1/-1}}
+@media(min-width:960px){.features{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.feature:first-child{grid-column:auto}.feature{min-height:350px;padding:32px}}
+
+.services{display:grid;gap:12px}
+.service{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px}
+.ring{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--accent);transition:background-color .3s}
+.ring svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.service h3{font:700 20px/1.12 var(--label);letter-spacing:.06em}
+.service p{margin-top:6px;font-size:15px;line-height:1.55}
+
+.service::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s var(--ease)}
+.service:hover::after{transform:scaleY(1)}
+.service:hover .ring{background:var(--accent)}
+@media(min-width:620px){.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.service:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:1000px){
+  .services{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .service:last-child:nth-child(odd){grid-column:auto}
+  .service{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px}
+  .service h3{font-size:22px}
+  .service p{font-size:16px}
+}
+
+.worklist{border-top:1px solid var(--line)}
+.work{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+
+.work::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.work:hover::before,.work:focus-visible::before{transform:scaleX(1)}
+.kn{display:none;color:var(--accent);font-size:36px;line-height:1;transition:color .3s}
+.work b{grid-column:1;color:var(--ink);font:400 clamp(26px,3.6vw,42px)/1.02 var(--display);letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere;transition:color .3s}
+.work .line{grid-column:1;transition:color .3s}
+.go{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(243,237,228,.3);color:var(--ink);transition:background-color .3s,color .3s,border-color .3s}
+.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.work:hover,.work:focus-visible{padding-left:16px;padding-right:16px}
+.work:hover b,.work:hover .line,.work:hover .kn,.work:focus-visible b,.work:focus-visible .line,.work:focus-visible .kn{color:#fff}
+.work:hover .go,.work:focus-visible .go{background:#fff;border-color:#fff;color:var(--accent)}
+.work:hover .go svg,.work:focus-visible .go svg{transform:rotate(45deg)}
+@media(min-width:900px){
+  .work{grid-template-columns:56px minmax(0,5fr) minmax(0,6fr) auto;gap:28px;padding:30px 10px}
+  .kn{display:block}
+  .work b,.work .line,.go{grid-column:auto;grid-row:auto}
+  .work:hover,.work:focus-visible{padding-left:24px;padding-right:24px}
+}
+
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.tool{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 18px 0 15px;border:1px solid rgba(243,237,228,.22);color:var(--ink);font:600 16px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;transition:border-color .3s,background-color .3s}
+.tool::before{content:"";width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.tool:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+
+.contact{margin-top:clamp(40px,6vw,80px)}
+.band{position:relative;isolation:isolate;padding:clamp(72px,11vw,140px) 0;background:var(--accent);color:#fff}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:30px;background:var(--accent);-webkit-mask:var(--edge) 0 0/100% 100% no-repeat;mask:var(--edge) 0 0/100% 100% no-repeat}
+.band::before{bottom:calc(100% - 1px)}
+.band::after{top:calc(100% - 1px);transform:scale(-1,-1)}
+.eclipse{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.eclipse i{position:absolute;right:max(-14vw,-150px);top:50%;display:grid;place-items:center;width:min(60vw,540px);aspect-ratio:1;transform:translateY(-50%);background:var(--bg);font-style:normal;-webkit-mask:var(--disc) center/100% 100% no-repeat;mask:var(--disc) center/100% 100% no-repeat}
+.eclipse span{display:none;color:var(--accent);font-size:min(20vw,220px);line-height:1}
+.band .kicker,.band .kicker [lang=ja]{color:#fff}
+.band h2{max-width:6em;color:#fff;font-size:clamp(52px,11.4vw,150px);line-height:.92}
+.say{max-width:42ch;margin-top:22px;color:#fff;font-weight:500;font-size:clamp(16px,1.6vw,20px)}
+.band .cta{margin-top:32px}
+.band .btn-ghost{color:#fff}
+.band .btn-ghost:hover{background:rgba(11,10,10,.22)}
+.band :focus-visible{outline-color:#fff}
+.band ::selection{background:var(--bg);color:#fff}
+@media(min-width:900px){.eclipse span{display:block}}
+
+.foot{padding:64px 0 36px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+.foot .brand{margin:0;font-size:16.5px}
+.foot nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:-12px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);font:600 15.5px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;transition:color .25s}
+.foot nav a:hover{color:var(--ink)}
+.foot small{flex-basis:100%;color:var(--dim);font-size:13.5px}
+@media(min-width:700px){.foot nav{margin-left:0;margin-right:-12px}}
+
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .features .reveal:nth-child(2),.js .services .reveal:nth-child(3n+2){transition-delay:.08s}
+.js .features .reveal:nth-child(3),.js .services .reveal:nth-child(3n){transition-delay:.16s}
+.js .head .stroke{clip-path:inset(0 100% 0 0);transition:clip-path .9s .25s var(--ease)}
+.js .head.in .stroke{clip-path:inset(0 0 0 0)}
+@media print{.js .reveal{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.embers{display:none}}
+
+.emenu{position:fixed;z-index:200;min-width:238px;background:#141211;border:1px solid var(--line);box-shadow:0 30px 60px -18px rgba(0,0,0,.95);padding:7px;display:none}
+.emenu.open{display:block;animation:epop .14s var(--ease)}
+@keyframes epop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.emenu .addr{padding:8px 10px 10px;margin-bottom:5px;border-bottom:1px solid var(--line);color:var(--dim);font:600 12.5px/1.4 var(--label);letter-spacing:.04em;word-break:break-all;text-transform:none}
+.emenu button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:500 15px/1 var(--body);padding:11px 10px;cursor:pointer;transition:background-color .12s}
+.emenu button:hover{background:rgba(243,237,228,.07)}
+.emenu button svg{width:17px;height:17px;flex:none;color:var(--dim);stroke:currentColor}
+.emenu button.done,.emenu button.done svg{color:var(--accent)}
+
+.targets{margin-top:clamp(40px,6vw,64px)}
+.targets .kicker{margin-bottom:16px}
+
+.worklist .work{cursor:default}
+.worklist .work:hover::before{transform:scaleX(0)}
+.worklist .work:hover b{color:var(--ink)}
+.worklist .work:hover .line{color:var(--soft)}
+.worklist .work:hover .kn{color:var(--accent)}
+.worklist .work:hover{padding-left:4px;padding-right:4px}
+@media(min-width:900px){.worklist .work:hover{padding-left:10px;padding-right:10px}}
+
+.bar .btn:hover svg{transform:none}
+@media(max-width:520px){.brand .bname{display:none}}
+
+@media(max-width:899.98px){
+
+  .sun{right:0;
+    top:calc(36px + clamp(20px,3vw,30px) + 17.5vw);top:calc(36px + clamp(20px,3vw,30px) + 19.4cqi);
+    width:calc(20.1vw + clamp(10px,1.8vw,20px) + clamp(16px,2.4vw,26px) - 8px);
+    width:calc(22.3cqi + clamp(10px,1.8vw,20px) + clamp(16px,2.4vw,26px) - 8px)}
+}
+
+@media(max-width:599.98px){
+  .band{--d:min(52vw,236px);padding-bottom:calc(var(--d) * .71 + 24px)}
+  .eclipse i{top:auto;bottom:calc(var(--d) * -.29);right:calc(var(--d) * -.17);width:var(--d);transform:none}
+  .eclipse span{display:block;font-size:calc(var(--d) * .365);transform:translate(-19%,-36%)}
+}
+
+@media(min-width:600px){.eclipse i{right:max(-16vw,-150px)}}
+
+@media(min-width:600px) and (max-width:899.98px){
+  .eclipse i{width:min(60vw,calc(116vw - var(--gut) - 400px))}
+  .eclipse span{display:block;font-size:min(20vw,calc((116vw - var(--gut) - 400px)/3));transform:translateX(-8vw)}
+}
+
+.btn{max-width:100%}
+@media(max-width:480px){.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:10px;padding-bottom:10px}}
+
+.kicker [lang=ja]{white-space:nowrap}
+@media(max-width:319.98px){.stat{padding-left:12px;padding-right:12px}.stat span{letter-spacing:.06em}}
 </style>
 </head>
 <body>
 
-<nav class="top">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="seal" aria-hidden="true">MS</span><span class="bname">Muhammad Shakib</span></a>
+    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="Menu">
+    <nav class="links" aria-label="Sections">
+      <a href="#victories">Victories</a>
+      <a href="#disciplines">Disciplines</a>
+      <a href="#record">Record</a>
+      <a href="#arsenal">Arsenal</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm js-email" style="padding:0 13px" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener" aria-label="Email me" title="Email me">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 5.5L20.5 7"/></svg>
+    </a>
+    <a class="btn btn-primary btn-sm" href="#contact">Hire me</a>
+    <span class="burger" aria-hidden="true"><i></i><i></i></span>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="dot">MS</span> <span class="bname">Muhammad Shakib</span> <small>· @0xSHAK1B</small></a>
-    <div class="navlinks">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#stack">Stack</a>
-      <a class="btn ghost js-email" style="padding-left:11px;padding-right:11px" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener" aria-label="Email me" title="Email me">
-        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
-      </a>
-      <a class="btn tg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
-        Message me
-      </a>
+    <div class="sun" aria-hidden="true"></div>
+    <p class="tate" lang="ja" aria-hidden="true">武士道</p>
+
+    <p class="pill"><span class="dot"></span>Available for work</p>
+    <h1 class="name"><span>Muhammad</span> <span>Shakib</span></h1>
+    <svg class="katana" viewBox="0 0 1200 64" aria-hidden="true" focusable="false">
+      <defs><clipPath id="kb"><path d="M300 29.6 337.4 31.7 374.7 33.6 412.1 35.3 449.5 36.7 486.8 37.9 524.2 38.9 561.5 39.6 598.9 40.1 636.3 40.3 673.6 40.3 711 40.1 748.4 39.6 785.7 38.9 823.1 37.9 860.5 36.7 897.8 35.2 935.2 33.6 972.5 31.6 1009.9 29.5 1047.3 27.1 1084.6 24.4 1122 21.5 1145 19.6 1168 17.5 L1190 16.1 Q1178 26.4 1122 32.5 L1084.6 35.6 1047.3 38.4 1009.9 41 972.5 43.4 935.2 45.5 897.8 47.3 860.5 49 823.1 50.3 785.7 51.5 748.4 52.4 711 53.1 673.6 53.5 636.3 53.7 598.9 53.6 561.5 53.3 524.2 52.8 486.8 52 449.5 51 412.1 49.8 374.7 48.3 337.4 46.5 300 44.6Z"/></clipPath></defs>
+      <path class="k-blade" d="M300 29.6 337.4 31.7 374.7 33.6 412.1 35.3 449.5 36.7 486.8 37.9 524.2 38.9 561.5 39.6 598.9 40.1 636.3 40.3 673.6 40.3 711 40.1 748.4 39.6 785.7 38.9 823.1 37.9 860.5 36.7 897.8 35.2 935.2 33.6 972.5 31.6 1009.9 29.5 1047.3 27.1 1084.6 24.4 1122 21.5 1145 19.6 1168 17.5 L1190 16.1 Q1178 26.4 1122 32.5 L1084.6 35.6 1047.3 38.4 1009.9 41 972.5 43.4 935.2 45.5 897.8 47.3 860.5 49 823.1 50.3 785.7 51.5 748.4 52.4 711 53.1 673.6 53.5 636.3 53.7 598.9 53.6 561.5 53.3 524.2 52.8 486.8 52 449.5 51 412.1 49.8 374.7 48.3 337.4 46.5 300 44.6Z"/>
+      <path class="k-edge" d="M300 41 314 41.7 328 41.5 342 41.2 356 41.5 370 42.8 384 44.5 398 45.8 412 46 426 45.4 440 44.9 454 45.3 468 46.6 482 48 496 48.8 510 48.5 524 47.6 538 47.1 552 47.5 566 48.7 580 49.8 594 50.1 608 49.3 622 48.3 636 47.7 650 48.2 664 49.2 678 49.9 692 49.7 706 48.5 720 47.3 734 46.8 748 47.2 762 48 776 48.3 790 47.5 804 46 818 44.7 832 44.2 846 44.6 860 45.2 874 44.9 888 43.7 902 41.9 916 40.5 930 40.1 944 40.4 958 40.6 972 39.8 986 38.1 1000 36.2 1014 34.8 1028 34.4 1042 34.5 1056 34.3 1070 33.3 1084 32.8 1098 32.8 1112 33.4 L1112 33.4 1098 34.5 1084 35.6 1070 36.7 1056 37.8 1042 38.8 1028 39.8 1014 40.7 1000 41.7 986 42.5 972 43.4 958 44.2 944 45 930 45.7 916 46.5 902 47.1 888 47.8 874 48.4 860 49 846 49.5 832 50 818 50.5 804 51 790 51.4 776 51.8 762 52.1 748 52.4 734 52.7 720 52.9 706 53.1 692 53.3 678 53.5 664 53.6 650 53.6 636 53.7 622 53.7 608 53.7 594 53.6 580 53.5 566 53.4 552 53.2 538 53 524 52.8 510 52.5 496 52.2 482 51.9 468 51.5 454 51.2 440 50.7 426 50.3 412 49.8 398 49.2 384 48.7 370 48.1 356 47.4 342 46.8 328 46.1 314 45.3 300 44.6Z"/>
+      <path class="k-ridge" d="M304 34.1 342.5 36.3 380.9 38.2 419.4 39.9 457.8 41.3 496.3 42.5 534.7 43.4 573.2 44.1 611.6 44.5 650.1 44.6 688.5 44.5 727 44.2 765.5 43.6 803.9 42.7 842.4 41.6 880.8 40.2 919.3 38.6 957.7 36.7 996.2 34.6 1034.6 32.2 1073.1 29.6 1111.5 26.7 1150 23.4"/>
+      <g clip-path="url(#kb)"><rect class="k-glint" x="150" y="-12" width="26" height="92"/></g>
+      <path class="k-wrap" d="M36 7.8 55.3 9.8 74.7 11.7 94 13.6 113.3 15.3 132.7 17.1 152 18.7 171.3 20.3 190.7 21.8 210 23.3 229.3 24.7 248.7 26 268 27.3 L268 42.9 248.7 41.6 229.3 40.3 210 38.9 190.7 37.4 171.3 35.9 152 34.3 132.7 32.7 113.3 30.9 94 29.2 74.7 27.3 55.3 25.4 36 23.4Z"/>
+      <path class="k-dia" d="M48.4 17.8l8.6 -4.9l8.6 4.9l-8.6 4.9ZM72 20.1l8.6 -4.9l8.6 4.9l-8.6 4.9ZM95.6 22.3l8.6 -4.9l8.6 4.9l-8.6 4.9ZM119.2 24.4l8.6 -4.9l8.6 4.9l-8.6 4.9ZM142.8 26.5l8.6 -4.9l8.6 4.9l-8.6 4.9ZM166.4 28.4l8.6 -4.9l8.6 4.9l-8.6 4.9ZM190 30.2l8.6 -4.9l8.6 4.9l-8.6 4.9ZM213.6 32l8.6 -4.9l8.6 4.9l-8.6 4.9ZM237.2 33.6l8.6 -4.9l8.6 4.9l-8.6 4.9Z"/>
+      <rect class="k-metal" x="22" y="6.3" width="16" height="17.4" rx="3.2" transform="rotate(6 30 15)"/><rect class="k-metal" x="262" y="26.6" width="11" height="17" rx="1.5" transform="rotate(3.7 267.5 35.1)"/><rect class="k-guard" x="275.5" y="12.8" width="7.5" height="46" rx="3.4" transform="rotate(3.6 279.2 35.8)"/><rect class="k-metal" x="284.5" y="28.9" width="17" height="15.4" rx="1.2" transform="rotate(3.4 293 36.6)"/>
+    </svg>
+    <p class="role">Mobile Reverse Engineer &amp; App-Security Specialist <span>(Android &amp; iOS)</span></p>
+    <div class="pitch">
+      <p class="tagline">I break into hardened mobile apps and turn what's inside into clean, working software — decrypted traffic, private-API clients, request signers, and the apps built around them.</p>
+      <p class="cta">
+        <a class="btn btn-primary" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Start on Telegram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#record">See the work</a>
+      </p>
+    </div>
+    <ul class="stats">
+      <li class="stat plate"><b>160<i>+</i></b><span>Followers</span></li>
+      <li class="stat plate"><b>140<i>★</i></b><span>Top repo</span></li>
+      <li class="stat plate"><b>20<i>+</i></b><span>OSS tools</span></li>
+      <li class="stat plate"><b>15<i>+</i></b><span>Apps instrumented</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="victories">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker"><span lang="ja" aria-hidden="true">勝利</span>Flagship highlights</p>
+        <h2>Victories</h2>
+        <i class="stroke" aria-hidden="true"></i>
+      </div>
+      <p class="lede">The work I'm known for — signing, unpinning, and getting protected apps to run.</p>
+    </div>
+    <ul class="features">
+      <li class="feature plate reveal">
+        <span class="num" lang="ja" aria-hidden="true">一</span>
+        <span class="crest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 19 5.6v5.6c0 4.4-2.9 8.1-7 9.6-4.1-1.5-7-5.2-7-9.6V5.6L12 2.8Z"/><path d="m9 11.9 2.2 2.2L15 10"/></svg></span>
+        <h3>TikTok request signing</h3>
+        <p>Offline signature generation for TikTok's anti-bot headers, across mobile and web.</p>
+        <ul class="chips"><li class="chip">X-Argus</li><li class="chip">X-Gorgon</li><li class="chip">X-Bogus</li><li class="chip">X-Ladon</li><li class="chip">X-Gnarly</li></ul>
+      </li>
+      <li class="feature plate reveal">
+        <span class="num" lang="ja" aria-hidden="true">二</span>
+        <span class="crest"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18h3"/></svg></span>
+        <h3>SSL unpinning &amp; private APIs</h3>
+        <p>Bypass certificate pinning, decrypt hardened HTTPS, and build clients for apps with no public API.</p>
+        <ul class="chips"><li class="chip">iOS + Android</li><li class="chip">Traffic capture</li><li class="chip">Token &amp; session replay</li></ul>
+      </li>
+      <li class="feature plate reveal">
+        <span class="num" lang="ja" aria-hidden="true">三</span>
+        <span class="crest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 8.5 4.6-8.5 4.6-8.5-4.6L12 3.2Z"/><path d="m3.5 12 8.5 4.6 8.5-4.6"/><path d="m3.5 16.2 8.5 4.6 8.5-4.6"/></svg></span>
+        <h3>PairIP &amp; protection bypass</h3>
+        <p>Get modified and instrumented builds running past modern app shields.</p>
+        <ul class="chips"><li class="chip">PairIP</li><li class="chip">Root / jailbreak</li><li class="chip">Anti-tamper</li><li class="chip">Anti-Frida</li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="disciplines">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker"><span lang="ja" aria-hidden="true">武芸</span>Services</p>
+        <h2>Disciplines</h2>
+        <i class="stroke" aria-hidden="true"></i>
+      </div>
+      <p class="lede">Nine ways to put mobile reverse engineering to work — offensive, productized, and defensive.</p>
+    </div>
+    <ul class="services">
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></svg></span><div><h3>SSL pinning bypass</h3><p>Defeat SSL/TLS certificate pinning and decrypt a hardened app's HTTPS — a full endpoint map, iOS &amp; Android.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.6 5l-3.2 14"/></svg></span><div><h3>App-protection bypass</h3><p>PairIP, root/jailbreak detection, emulator detection, anti-Frida and anti-tamper — handled so builds run.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16.5 7 19 9.5M14 9.5l2 2"/></svg></span><div><h3>Private API &amp; request signing</h3><p>Clients for apps with no public API — session, token and request-signature handling done right.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><path d="m7.5 10 3 2.5-3 2.5M13 15h3.5"/></svg></span><div><h3>Signing API <span style="color:var(--dim)">(hosted)</span></h3><p>A live signing endpoint your systems call — TikTok &amp; Meta families. I keep the signatures valid as the apps change; you never touch the crypto.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.5H11l-1 7.5 7.5-10.5H12L13 3Z"/></svg></span><div><h3>API automation</h3><p>TikTok &amp; Meta apps — comment, like, post, message and scrape at scale, rate-limit aware.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></svg></span><div><h3>Managed data feeds</h3><p>Data from apps with no public API, delivered as a feed, API or dashboard. Clean, ready-to-use data — I own and maintain the pipeline.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg></span><div><h3>Mobile &amp; web development</h3><p>React Native apps, web apps and backend APIs built around the recovered data.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><div><h3>Security assessment</h3><p>Behavioral analysis, traffic inspection, data-flow documentation and pre-launch review.</p></div></li>
+      <li class="service plate reveal"><span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><div><h3>App hardening &amp; defense</h3><p>The flip side of the bypass work: how PairIP, SSL pinning, root/Frida and anti-tamper actually fail — and how to harden yours so they hold. Audit, fixes and a retest.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="record">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker"><span lang="ja" aria-hidden="true">戦歴</span>Recent work</p>
+        <h2>Battle record</h2>
+        <i class="stroke" aria-hidden="true"></i>
+      </div>
+      <p class="lede">A sample of what I've shipped recently.</p>
+    </div>
+    <ol class="worklist">
+      <li class="reveal"><div class="work"><span class="kn" lang="ja" aria-hidden="true">一</span><b>Anime streaming platform</b><span class="line">Web, iOS and Android apps built on a reverse-engineered private API.</span></div></li>
+      <li class="reveal"><div class="work"><span class="kn" lang="ja" aria-hidden="true">二</span><b>TikTok signing suite</b><span class="line">Full mobile and web signature generation — X-Argus, X-Gorgon, X-Bogus and more.</span></div></li>
+      <li class="reveal"><div class="work"><span class="kn" lang="ja" aria-hidden="true">三</span><b>TikTok &amp; Meta API clients</b><span class="line">Engagement and data automation at scale, rate-limit aware.</span></div></li>
+      <li class="reveal"><div class="work"><span class="kn" lang="ja" aria-hidden="true">四</span><b>PairIP &amp; protection bypass</b><span class="line">Modern app shields defeated on re-signed builds.</span></div></li>
+    </ol>
+    <div class="targets reveal">
+      <p class="kicker">Apps analyzed</p>
+      <ul class="chips">
+        <li class="chip">Facebook</li><li class="chip">Instagram</li><li class="chip">Threads</li><li class="chip">Messenger</li><li class="chip">WhatsApp</li><li class="chip">TikTok</li><li class="chip">Snapchat</li><li class="chip">X (Twitter)</li><li class="chip">AliExpress</li><li class="chip">eBay</li>
+      </ul>
+      <p class="lede" style="margin-top:16px;max-width:62ch">15+ apps across social, fintech and e-commerce — a full endpoint map and working client for each.</p>
     </div>
   </div>
-</nav>
+</section>
 
-<main id="top">
-
-  <!-- HERO -->
-  <header class="hero">
-    <div class="wrap">
-      <span class="avail"><span class="pulse"></span> Available for work</span>
-      <h1>Muhammad Shakib</h1>
-      <div class="role">Mobile Reverse Engineer &amp; App-Security Specialist <span>· Android &amp; iOS</span></div>
-      <p class="pitch">I break into hardened mobile apps and turn what's inside into clean, working software — decrypted traffic, private-API clients, request signers, and the apps built around them.</p>
-      <div class="cta">
-        <a class="btn tg lg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
-          Start on Telegram
-        </a>
-        <a class="btn ghost lg" href="https://github.com/0xSHAK1B" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7 0-.7 0-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
-          github.com/0xSHAK1B
-        </a>
+<section class="section" id="arsenal">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker"><span lang="ja" aria-hidden="true">武具</span>Stack</p>
+        <h2>Arsenal</h2>
+        <i class="stroke" aria-hidden="true"></i>
       </div>
-
-      <div class="flags">
-        <article class="fcard c-teal">
-          <span class="bar"></span>
-          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="5"/><path d="M13 12h8M18 12v4M21 12v4"/></svg></span>
-          <h3>TikTok Request Signing</h3>
-          <p>Offline signature generation for TikTok's anti-bot headers, mobile and web.</p>
-          <div class="tags">
-            <span class="tag t-teal">X-Argus</span><span class="tag t-teal">X-Gorgon</span><span class="tag t-teal">X-Khronos</span><span class="tag t-teal">X-Ladon</span><span class="tag t-teal">X-Bogus</span><span class="tag t-teal">X-Dynosaur</span><span class="tag t-teal">X-Gnarly</span>
-          </div>
-        </article>
-
-        <article class="fcard c-blue">
-          <span class="bar"></span>
-          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0"/></svg></span>
-          <h3>SSL Unpinning &amp; Private APIs</h3>
-          <p>Bypass certificate pinning, decrypt hardened HTTPS, and build clients for apps with no public API.</p>
-          <div class="tags"><span class="tag">iOS + Android</span><span class="tag">traffic capture</span><span class="tag">token &amp; session replication</span></div>
-        </article>
-
-        <article class="fcard c-amber">
-          <span class="bar"></span>
-          <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-          <h3>PairIP &amp; Protection Bypass</h3>
-          <p>Get modified / instrumented builds running past modern app shields.</p>
-          <div class="tags"><span class="tag">PairIP</span><span class="tag">root / jailbreak</span><span class="tag">anti-tamper</span><span class="tag">anti-Frida</span><span class="tag">emulator</span></div>
-        </article>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>160+</b><small>Followers</small></div>
-        <div class="stat"><b>140<span class="star">★</span></b><small>Top repo</small></div>
-        <div class="stat"><b>20+</b><small>OSS tools</small></div>
-        <div class="stat"><b>15+</b><small>Apps instrumented</small></div>
-      </div>
+      <p class="lede">The tools I reach for most across analysis, interception and build.</p>
     </div>
-  </header>
+    <ul class="stack reveal">
+      <li class="tool">Frida</li><li class="tool">mitmproxy</li><li class="tool">Burp Suite</li><li class="tool">Reqable</li>
+      <li class="tool">Objection</li><li class="tool">jadx</li><li class="tool">Ghidra</li><li class="tool">Unidbg</li>
+      <li class="tool">Python</li><li class="tool">Node.js</li><li class="tool">React Native</li>
+    </ul>
+    <p class="reveal" style="margin-top:clamp(28px,4vw,36px)"><a class="btn btn-ghost" href="https://github.com/0xSHAK1B?tab=repositories" target="_blank" rel="noopener">Browse the open-source toolkit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="eyebrow">What I do</div>
-      <h2 class="sec">Services</h2>
-      <div class="grid3">
-        <div class="svc"><h3>SSL pinning bypass</h3><p>Defeat SSL/TLS certificate pinning and decrypt a hardened app's HTTPS — full endpoint map, iOS &amp; Android.</p></div>
-        <div class="svc"><h3>App-protection bypass</h3><p>PairIP, root/jailbreak detection, emulator detection, anti-Frida and anti-tamper — handled so builds run.</p></div>
-        <div class="svc"><h3>Private API &amp; request signing</h3><p>Clients for apps with no public API — session, token and request-signature handling done right.</p></div>
-        <div class="svc"><h3>Signing API <span style="color:var(--muted);font-weight:500">(hosted)</span></h3><p>A live signing endpoint your systems call — TikTok &amp; Meta families (X-Argus, X-Gorgon, X-Bogus &amp; more). I keep the signatures valid as the apps change; you never touch the crypto.</p></div>
-        <div class="svc"><h3>API automation</h3><p>TikTok &amp; Meta apps — comment, like, post, message and scrape at scale, rate-limit aware.</p></div>
-        <div class="svc"><h3>Managed data feeds</h3><p>Data from apps with no public API, delivered as a feed, API or dashboard. You get clean, ready-to-use data — I own and maintain the pipeline.</p></div>
-        <div class="svc"><h3>Mobile &amp; web development</h3><p>React Native apps, web apps and backend APIs built around the recovered data.</p></div>
-        <div class="svc"><h3>Security assessment</h3><p>Behavioral analysis, traffic inspection, data-flow documentation and pre-launch review.</p></div>
-        <div class="svc"><h3>App hardening &amp; defense</h3><p>The flip side of the bypass work: how PairIP, SSL pinning, root/Frida and anti-tamper actually fail — and how to harden your app so they hold. Audit, fixes and a retest.</p></div>
-      </div>
+<section class="contact" id="contact">
+  <div class="band">
+    <div class="eclipse" aria-hidden="true"><i><span lang="ja">侍</span></i></div>
+    <div class="wrap reveal">
+      <p class="kicker"><span lang="ja" aria-hidden="true">依頼</span>Contact</p>
+      <h2>Name your mission.</h2>
+      <p class="say">Describe the app and the outcome you want. I'll tell you if it's possible — usually within a few hours — with a timeline and a price.</p>
+      <p class="cta">
+        <a class="btn btn-light" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Message me on Telegram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">Email me</a>
+      </p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- WORK -->
-  <section id="work">
-    <div class="wrap">
-      <div class="two">
-        <div>
-          <div class="eyebrow">Recently shipped</div>
-          <h2 class="sec">Recent work</h2>
-          <div class="recent">
-            <div class="ritem"><span class="k">▹</span><span><b>Anime streaming platform</b> — web + iOS + Android apps, built on a reverse-engineered private API.</span></div>
-            <div class="ritem"><span class="k">▹</span><span><b>TikTok signing suite</b> — full mobile + web signature generation (X-Argus, X-Gorgon, X-Bogus &amp; more).</span></div>
-            <div class="ritem"><span class="k">▹</span><span><b>TikTok &amp; Meta API clients</b> — engagement and data automation at scale.</span></div>
-            <div class="ritem"><span class="k">▹</span><span><b>PairIP &amp; protection bypass</b> — modern app shields defeated on re-signed builds.</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="eyebrow">Apps analyzed</div>
-          <h2 class="sec">Targets instrumented</h2>
-          <div class="chips">
-            <span class="chip">Facebook</span><span class="chip">Instagram</span><span class="chip">Threads</span><span class="chip">Messenger</span><span class="chip">WhatsApp</span><span class="chip">TikTok</span><span class="chip">Snapchat</span><span class="chip">X (Twitter)</span><span class="chip">AliExpress</span><span class="chip">eBay</span>
-          </div>
-          <p style="color:var(--muted);font-size:14px;margin-top:16px">15+ apps across social, fintech and e-commerce — a full endpoint map and working client for each.</p>
-          <a class="btn ghost" style="margin-top:18px" href="https://github.com/0xSHAK1B?tab=repositories" rel="noopener">Browse open-source toolkit →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="wrap">
-      <div class="eyebrow">Tooling</div>
-      <h2 class="sec">Stack</h2>
-      <div class="chips">
-        <span class="chip">Frida</span><span class="chip">mitmproxy</span><span class="chip">Burp Suite</span><span class="chip">Reqable</span><span class="chip">Objection</span><span class="chip">jadx</span><span class="chip">Ghidra</span><span class="chip">Unidbg</span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">React Native</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact">
-        <h2>Got a hard mobile problem?</h2>
-        <p>Describe the app and the outcome you want. I'll tell you if it's possible — usually within a few hours — with a timeline and a price.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <a class="btn tg lg" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">
-            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13 2.7 11.6c-1-.3-1-.9.2-1.4l17-6.5c.8-.3 1.5.2 1.3 1.6z"/></svg>
-            Message me on Telegram
-          </a>
-          <a class="btn ghost lg js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">
-            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
-            Email me
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Muhammad Shakib · Mobile Reverse Engineer</span>
-    <span><a href="https://github.com/0xSHAK1B" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Telegram</a> &nbsp;·&nbsp; <a class="js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">Email</a></span>
+    <a class="brand" href="#top"><span class="seal" aria-hidden="true">MS</span><span class="bname">Muhammad Shakib</span></a>
+    <nav aria-label="Elsewhere"><a href="https://github.com/0xSHAK1B" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Telegram</a><a class="js-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhammadxshakib@gmail.com" target="_blank" rel="noopener">Email</a></nav>
+    <small>© <span id="yr">2026</span> Muhammad Shakib · Mobile reverse engineer. All rights reserved.</small>
   </div>
 </footer>
+
+<script>
+(() => {
+
+  const toggle = document.getElementById('nav-toggle');
+  if (toggle) {
+    document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => { toggle.checked = false; }));
+    addEventListener('keydown', e => { if (e.key === 'Escape') toggle.checked = false; });
+  }
+
+  const root = document.documentElement;
+  if (!root.classList.contains('js')) return;
+  try {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } catch (err) { root.classList.remove('js'); }
+})();
+</script>
+
 <div id="emenu" class="emenu" role="menu" aria-label="Email options">
   <div class="addr">muhammadxshakib@gmail.com</div>
   <button type="button" id="emCopy" role="menuitem">
@@ -395,6 +667,6 @@
   addEventListener("scroll",function(){if(isOpen)hide();},true);
 })();
 </script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();</script>
 </body>
 </html>
