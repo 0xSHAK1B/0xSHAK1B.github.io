@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Muhammad Shakib</title>
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#0b0a0a;
+  --ink:#f3ede4;
+  --soft:#cfc7bb;
+  --dim:#9a9187;
+  --accent:#d81e36;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
+  --gut:clamp(20px,5vw,48px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  --seal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='r' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='14' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='10' y='10' width='180' height='180' rx='16' filter='url(%23r)'/%3E%3C/svg%3E");
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-60%25' width='110%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .45' numOctaves='2' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeColorMatrix in='n' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 4.2' result='s'/%3E%3CfeComposite in='d' in2='s' operator='out'/%3E%3C/filter%3E%3Cpath d='M5 17C60 7 215 7 296 12L291 19C205 24 75 25 9 23Z' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{display:grid;align-items:center;min-height:100vh;min-height:100svh;margin:0;padding:clamp(34px,6vw,70px) 0;color:var(--soft);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,p{margin:0;padding:0}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gut),1200px);margin-inline:auto}
+
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font:700 15px/1.05 var(--label);letter-spacing:.09em;text-transform:uppercase}
+.seal{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:38px;height:38px;color:#fff;font:400 17px/1 var(--display);letter-spacing:.03em}
+.seal::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);-webkit-mask:var(--seal) center/100% 100% no-repeat;mask:var(--seal) center/100% 100% no-repeat}
+
+.kicker{margin-top:clamp(40px,8vw,84px);margin-bottom:12px;color:var(--dim);font:600 14.5px/1 var(--label);letter-spacing:.22em;text-transform:uppercase}
+h1{color:var(--ink);font:400 clamp(46px,9.2vw,110px)/.94 var(--display);font-synthesis:none;letter-spacing:.008em;text-transform:uppercase;text-wrap:balance}
+.stroke{display:block;width:min(240px,56%);height:18px;margin-top:12px;background:var(--accent);-webkit-mask:var(--brush) 0 0/100% 100% no-repeat;mask:var(--brush) 0 0/100% 100% no-repeat}
+.say{max-width:40ch;margin-top:22px;font-size:clamp(16px,1.5vw,19px);line-height:1.6}
+.cta{margin-top:32px}
+
+.btn{--c:12px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;min-height:52px;padding:0 26px;color:#fff;background:var(--accent);font:700 16.5px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:filter .25s}
+.btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.btn:hover{filter:brightness(1.13)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+
+@media(min-width:400px){.brand{font-size:16.5px}}
+@media(min-width:900px){body{font-size:17px}}
+@media(max-width:480px){.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:10px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <a class="brand" href="/"><span class="seal" aria-hidden="true">MS</span><span>Muhammad Shakib</span></a>
+  <p class="kicker">Error 404</p>
+  <h1>Page not found</h1>
+  <i class="stroke" aria-hidden="true"></i>
+  <p class="say">There is nothing at this address. Everything on this site is on the home page.</p>
+  <p class="cta"><a class="btn" href="/">Back to the home page<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</main>
+
+</body>
+</html>

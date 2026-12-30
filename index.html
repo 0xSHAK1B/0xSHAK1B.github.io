@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Shakib — Mobile Reverse Engineer &amp; App-Security Specialist (Android &amp; iOS)</title>
+<title>Muhammad Shakib — Mobile Reverse Engineer (Android &amp; iOS)</title>
 <meta name="description" content="Muhammad Shakib (0xSHAK1B) — mobile reverse engineer: TikTok request signing, SSL pinning &amp; PairIP bypass, private APIs and app development for Android &amp; iOS.">
 <meta name="author" content="Muhammad Shakib">
 <link rel="canonical" href="https://0xshak1b.github.io/">
@@ -35,6 +35,7 @@
   "alternateName": "0xSHAK1B",
   "jobTitle": "Mobile Reverse Engineer & App-Security Specialist",
   "url": "https://0xshak1b.github.io/",
+  "image": "https://0xshak1b.github.io/og.png",
   "email": "mailto:muhammadxshakib@gmail.com",
   "sameAs": ["https://github.com/0xSHAK1B", "https://t.me/MUH4MM4DSH4KIB"],
   "knowsAbout": ["Mobile reverse engineering","SSL pinning bypass","PairIP bypass","TikTok request signing","X-Argus","X-Gorgon","Private API development","Android","iOS","Frida","React Native"],
@@ -90,8 +91,8 @@ svg{display:block}
 ::selection{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{width:min(100% - 2*var(--gut),1200px);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;font-synthesis:none;color:var(--ink);text-transform:uppercase;text-wrap:balance}
-h2{font-size:clamp(46px,9.2vw,110px);line-height:.94;letter-spacing:.008em}
+.name,.title,h3{font-family:var(--display);font-weight:400;font-synthesis:none;color:var(--ink);text-transform:uppercase;text-wrap:balance}
+.title{font-size:clamp(46px,9.2vw,110px);line-height:.94;letter-spacing:.008em}
 h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
 [lang=ja]{font-family:var(--kanji);font-weight:400;font-style:normal}
 
@@ -127,7 +128,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
 
 .chip{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border:1px solid rgba(243,237,228,.22);color:var(--soft);font:600 13.5px/1 var(--label);letter-spacing:.1em;text-transform:uppercase}
 
-.kicker{display:flex;align-items:center;gap:14px;margin-bottom:12px;color:var(--dim);font:600 14.5px/1 var(--label);letter-spacing:.22em;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:12px;color:var(--dim);font:600 14.5px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;text-wrap:pretty}
+.kicker h2{font:inherit}
 .kicker [lang=ja]{color:var(--accent);font-size:28px;line-height:1;letter-spacing:.08em}
 
 .top{position:sticky;top:0;z-index:50;background:rgba(11,10,10,.95);border-bottom:1px solid var(--line)}
@@ -198,7 +200,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
 @keyframes ping{from{transform:scale(.55);opacity:.9}to{transform:scale(1.9);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-.name{position:relative;margin-top:clamp(20px,3vw,30px);font-size:clamp(52px,18.2vw,190px);font-size:20.2cqi;line-height:.9;letter-spacing:.01em;overflow-wrap:break-word}
+.headline{font:inherit}
+.name{display:block;position:relative;margin-top:clamp(20px,3vw,30px);font-size:clamp(52px,18.2vw,190px);font-size:20.2cqi;line-height:.9;letter-spacing:.01em;overflow-wrap:break-word}
 
 .name span{display:block;animation:slash .95s var(--ease) both}
 .name span+span{animation-delay:.16s}
@@ -219,7 +222,7 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
 .k-glint{fill:#fff;opacity:.9;transform:skewX(-28deg);animation:glint 7s 2.2s ease-in-out infinite}
 @keyframes glint{0%,80%{transform:translateX(0) skewX(-28deg)}100%{transform:translateX(1260px) skewX(-28deg)}}
 
-.role{margin-top:clamp(16px,2.4vw,26px);max-width:30ch;color:var(--ink);font:600 clamp(20px,2.5vw,30px)/1.2 var(--label);letter-spacing:.015em;animation:rise .8s .75s var(--ease) both}
+.role{display:block;margin-top:clamp(16px,2.4vw,26px);max-width:30ch;color:var(--ink);font:600 clamp(20px,2.5vw,30px)/1.2 var(--label);letter-spacing:.015em;text-wrap:pretty;animation:rise .8s .75s var(--ease) both}
 .role span{color:var(--dim);white-space:nowrap}
 .pitch{display:grid;gap:26px;margin-top:clamp(12px,1.8vw,18px);animation:rise .8s .85s var(--ease) both}
 .tagline{max-width:47ch;font-size:clamp(16px,1.5vw,19px);line-height:1.6}
@@ -321,7 +324,7 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
 .eclipse i{position:absolute;right:max(-14vw,-150px);top:50%;display:grid;place-items:center;width:min(60vw,540px);aspect-ratio:1;transform:translateY(-50%);background:var(--bg);font-style:normal;-webkit-mask:var(--disc) center/100% 100% no-repeat;mask:var(--disc) center/100% 100% no-repeat}
 .eclipse span{display:none;color:var(--accent);font-size:min(20vw,220px);line-height:1}
 .band .kicker,.band .kicker [lang=ja]{color:#fff}
-.band h2{max-width:6em;color:#fff;font-size:clamp(52px,11.4vw,150px);line-height:.92}
+.band .title{max-width:6em;color:#fff;font-size:clamp(52px,11.4vw,150px);line-height:.92}
 .say{max-width:42ch;margin-top:22px;color:#fff;font-weight:500;font-size:clamp(16px,1.6vw,20px)}
 .band .cta{margin-top:32px}
 .band .btn-ghost{color:#fff}
@@ -430,7 +433,7 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
     <p class="tate" lang="ja" aria-hidden="true">武士道</p>
 
     <p class="pill"><span class="dot"></span>Available for work</p>
-    <h1 class="name"><span>Muhammad</span> <span>Shakib</span></h1>
+    <h1 class="headline"><span class="name"><span>Muhammad</span> <span>Shakib</span></span>
     <svg class="katana" viewBox="0 0 1200 64" aria-hidden="true" focusable="false">
       <defs><clipPath id="kb"><path d="M300 29.6 337.4 31.7 374.7 33.6 412.1 35.3 449.5 36.7 486.8 37.9 524.2 38.9 561.5 39.6 598.9 40.1 636.3 40.3 673.6 40.3 711 40.1 748.4 39.6 785.7 38.9 823.1 37.9 860.5 36.7 897.8 35.2 935.2 33.6 972.5 31.6 1009.9 29.5 1047.3 27.1 1084.6 24.4 1122 21.5 1145 19.6 1168 17.5 L1190 16.1 Q1178 26.4 1122 32.5 L1084.6 35.6 1047.3 38.4 1009.9 41 972.5 43.4 935.2 45.5 897.8 47.3 860.5 49 823.1 50.3 785.7 51.5 748.4 52.4 711 53.1 673.6 53.5 636.3 53.7 598.9 53.6 561.5 53.3 524.2 52.8 486.8 52 449.5 51 412.1 49.8 374.7 48.3 337.4 46.5 300 44.6Z"/></clipPath></defs>
       <path class="k-blade" d="M300 29.6 337.4 31.7 374.7 33.6 412.1 35.3 449.5 36.7 486.8 37.9 524.2 38.9 561.5 39.6 598.9 40.1 636.3 40.3 673.6 40.3 711 40.1 748.4 39.6 785.7 38.9 823.1 37.9 860.5 36.7 897.8 35.2 935.2 33.6 972.5 31.6 1009.9 29.5 1047.3 27.1 1084.6 24.4 1122 21.5 1145 19.6 1168 17.5 L1190 16.1 Q1178 26.4 1122 32.5 L1084.6 35.6 1047.3 38.4 1009.9 41 972.5 43.4 935.2 45.5 897.8 47.3 860.5 49 823.1 50.3 785.7 51.5 748.4 52.4 711 53.1 673.6 53.5 636.3 53.7 598.9 53.6 561.5 53.3 524.2 52.8 486.8 52 449.5 51 412.1 49.8 374.7 48.3 337.4 46.5 300 44.6Z"/>
@@ -441,7 +444,7 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
       <path class="k-dia" d="M48.4 17.8l8.6 -4.9l8.6 4.9l-8.6 4.9ZM72 20.1l8.6 -4.9l8.6 4.9l-8.6 4.9ZM95.6 22.3l8.6 -4.9l8.6 4.9l-8.6 4.9ZM119.2 24.4l8.6 -4.9l8.6 4.9l-8.6 4.9ZM142.8 26.5l8.6 -4.9l8.6 4.9l-8.6 4.9ZM166.4 28.4l8.6 -4.9l8.6 4.9l-8.6 4.9ZM190 30.2l8.6 -4.9l8.6 4.9l-8.6 4.9ZM213.6 32l8.6 -4.9l8.6 4.9l-8.6 4.9ZM237.2 33.6l8.6 -4.9l8.6 4.9l-8.6 4.9Z"/>
       <rect class="k-metal" x="22" y="6.3" width="16" height="17.4" rx="3.2" transform="rotate(6 30 15)"/><rect class="k-metal" x="262" y="26.6" width="11" height="17" rx="1.5" transform="rotate(3.7 267.5 35.1)"/><rect class="k-guard" x="275.5" y="12.8" width="7.5" height="46" rx="3.4" transform="rotate(3.6 279.2 35.8)"/><rect class="k-metal" x="284.5" y="28.9" width="17" height="15.4" rx="1.2" transform="rotate(3.4 293 36.6)"/>
     </svg>
-    <p class="role">Mobile Reverse Engineer &amp; App-Security Specialist <span>(Android &amp; iOS)</span></p>
+    <span class="role">Mobile Reverse Engineer &amp; App-Security Specialist <span>(Android &amp; iOS)</span></span></h1>
     <div class="pitch">
       <p class="tagline">I break into hardened mobile apps and turn what's inside into clean, working software — decrypted traffic, private-API clients, request signers, and the apps built around them.</p>
       <p class="cta">
@@ -462,8 +465,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <p class="kicker"><span lang="ja" aria-hidden="true">勝利</span>Flagship highlights</p>
-        <h2>Victories</h2>
+        <div class="kicker"><span lang="ja" aria-hidden="true">勝利</span><h2>Flagship highlights</h2></div>
+        <p class="title">Victories</p>
         <i class="stroke" aria-hidden="true"></i>
       </div>
       <p class="lede">The work I'm known for — signing, unpinning, and getting protected apps to run.</p>
@@ -498,8 +501,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <p class="kicker"><span lang="ja" aria-hidden="true">武芸</span>Services</p>
-        <h2>Disciplines</h2>
+        <div class="kicker"><span lang="ja" aria-hidden="true">武芸</span><h2>Services</h2></div>
+        <p class="title">Disciplines</p>
         <i class="stroke" aria-hidden="true"></i>
       </div>
       <p class="lede">Nine ways to put mobile reverse engineering to work — offensive, productized, and defensive.</p>
@@ -522,8 +525,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <p class="kicker"><span lang="ja" aria-hidden="true">戦歴</span>Recent work</p>
-        <h2>Battle record</h2>
+        <div class="kicker"><span lang="ja" aria-hidden="true">戦歴</span><h2>Recent work</h2></div>
+        <p class="title">Battle record</p>
         <i class="stroke" aria-hidden="true"></i>
       </div>
       <p class="lede">A sample of what I've shipped recently.</p>
@@ -548,8 +551,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <p class="kicker"><span lang="ja" aria-hidden="true">武具</span>Stack</p>
-        <h2>Arsenal</h2>
+        <div class="kicker"><span lang="ja" aria-hidden="true">武具</span><h2>Stack</h2></div>
+        <p class="title">Arsenal</p>
         <i class="stroke" aria-hidden="true"></i>
       </div>
       <p class="lede">The tools I reach for most across analysis, interception and build.</p>
@@ -567,8 +570,8 @@ h3{font-size:26px;line-height:1.02;letter-spacing:.02em}
   <div class="band">
     <div class="eclipse" aria-hidden="true"><i><span lang="ja">侍</span></i></div>
     <div class="wrap reveal">
-      <p class="kicker"><span lang="ja" aria-hidden="true">依頼</span>Contact</p>
-      <h2>Name your mission.</h2>
+      <div class="kicker"><span lang="ja" aria-hidden="true">依頼</span><h2>Contact</h2></div>
+      <p class="title">Name your mission.</p>
       <p class="say">Describe the app and the outcome you want. I'll tell you if it's possible — usually within a few hours — with a timeline and a price.</p>
       <p class="cta">
         <a class="btn btn-light" href="https://t.me/MUH4MM4DSH4KIB" rel="noopener">Message me on Telegram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
